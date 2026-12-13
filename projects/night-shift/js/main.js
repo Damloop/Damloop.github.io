@@ -10,26 +10,31 @@ startBtn.addEventListener("click", () => {
             <p><strong>USER</strong></p>
             <p>Carlos Mendez</p>
 
+            <p><strong>DEPARTMENT</strong></p>
+            <p>Finance</p>
+
             <p><strong>ISSUE</strong></p>
             <p>Unable to access Outlook.</p>
+
+            <br>
 
             <button id="correctAnswer">
                 CHECK CREDENTIALS
             </button>
 
-            <button>
+            <button id="wrong1">
                 RESTART OUTLOOK
             </button>
 
-            <button>
+            <button id="wrong2">
                 RESET PASSWORD
             </button>
 
             <br><br>
 
-            <small>
+            <p class="notice">
                 Last login: 03:13 AM
-            </small>
+            </p>
 
         </div>
     `;
@@ -43,30 +48,33 @@ startBtn.addEventListener("click", () => {
 
                     <h1>INCIDENT RESOLVED</h1>
 
-                    <p>+25 XP</p>
+                    <h2>+25 XP</h2>
 
                     <br>
 
                     <div style="
                         border:1px solid #333;
                         padding:20px;
-                        max-width:500px;
+                        max-width:600px;
                         margin:auto;
+                        text-align:left;
                     ">
 
                         <p>SYSTEM LOG</p>
+
+                        <hr>
 
                         <p>USER: Carlos Mendez</p>
 
                         <p>STATUS: Active</p>
 
-                        <p>Last login: 03:13 AM</p>
+                        <p>LAST LOGIN: 03:13 AM</p>
 
-                        <p>Previous login: 03:13 AM</p>
+                        <p>PREVIOUS LOGIN: 03:13 AM</p>
 
-                        <p>Previous login: 03:13 AM</p>
+                        <p>PREVIOUS LOGIN: 03:13 AM</p>
 
-                        <p>Previous login: 03:13 AM</p>
+                        <p>PREVIOUS LOGIN: 03:13 AM</p>
 
                         <br>
 
@@ -78,6 +86,20 @@ startBtn.addEventListener("click", () => {
 
                 </div>
             `;
+        });
+
+    document
+        .getElementById("wrong1")
+        .addEventListener("click", () => {
+
+            alert("INCORRECT ACTION");
+        });
+
+    document
+        .getElementById("wrong2")
+        .addEventListener("click", () => {
+
+            alert("INCORRECT ACTION");
         });
 
 });
