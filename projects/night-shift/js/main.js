@@ -1,17 +1,25 @@
 const startBtn = document.getElementById("startBtn");
 
 startBtn.addEventListener("click", () => {
-    alert(
-`NIGHT SHIFT
 
-CORPORATE SUPPORT SYSTEM
+    document.body.innerHTML = `
+        <div class="container">
 
-STATUS: ONLINE
+            <h1>TICKET #001</h1>
 
-SHIFT START: 23:00
+            <p><strong>USER:</strong></p>
+            <p>Carlos Mendez</p>
 
-ALL INCIDENTS MUST BE RESOLVED BEFORE 07:00
+            <p><strong>ISSUE:</strong></p>
+            <p>Unable to access Outlook.</p>
 
-GOOD LUCK.`
-    );
+            <button>CHECK CREDENTIALS</button>
+
+            <button>RESTART OUTLOOK</button>
+
+            <button>RESET PASSWORD</button>
+
+        </div>
+    `;
+
 });
