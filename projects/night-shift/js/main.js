@@ -1,8 +1,24 @@
 const startBtn = document.getElementById("startBtn");
 
-startBtn.addEventListener("click", () => {
+let shiftInterval;
+
+startBtn.addEventListener("click", startShift);
+
+function startShift() {
 
     document.body.innerHTML = `
+        <div class="topbar">
+
+            <button id="backBtn">
+                ← BACK
+            </button>
+
+            <div id="clock">
+                SHIFT TIME: 23:00
+            </div>
+
+        </div>
+
         <div class="container">
 
             <h1>TICKET #001</h1>
@@ -16,21 +32,23 @@ startBtn.addEventListener("click", () => {
             <p><strong>ISSUE</strong></p>
             <p>Unable to access Outlook.</p>
 
+            <div class="button-group">
+
+                <button id="correctAnswer">
+                    CHECK CREDENTIALS
+                </button>
+
+                <button id="wrong1">
+                    RESTART OUTLOOK
+                </button>
+
+                <button id="wrong2">
+                    RESET PASSWORD
+                </button>
+
+            </div>
+
             <br>
-
-            <button id="correctAnswer">
-                CHECK CREDENTIALS
-            </button>
-
-            <button id="wrong1">
-                RESTART OUTLOOK
-            </button>
-
-            <button id="wrong2">
-                RESET PASSWORD
-            </button>
-
-            <br><br>
 
             <p class="notice">
                 Last login: 03:13 AM
@@ -39,9 +57,55 @@ startBtn.addEventListener("click", () => {
         </div>
     `;
 
+    let hour = 23;
+    let minute = 0;
+
+    const clock = document.getElementById("clock");
+
+    shiftInterval = setInterval(() => {
+
+        minute++;
+
+        if (minute >= 60) {
+            minute = 0;
+            hour++;
+        }
+
+        if (hour >= 24) {
+            hour = 0;
+        }
+
+        clock.textContent =
+            `SHIFT TIME: ${String(hour).padStart(2,"0")}:${String(minute).padStart(2,"0")}`;
+
+        if(hour === 23 && minute === 13){
+
+            const notice = document.querySelector(".notice");
+
+            if(notice){
+                notice.textContent =
+                "WARNING: Unrecognized activity detected.";
+            }
+
+        }
+
+    }, 3000);
+
+    document
+        .getElementById("backBtn")
+        .addEventListener("click", () => {
+
+            clearInterval(shiftInterval);
+
+            location.reload();
+
+        });
+
     document
         .getElementById("correctAnswer")
         .addEventListener("click", () => {
+
+            clearInterval(shiftInterval);
 
             document.body.innerHTML = `
                 <div class="container">
@@ -52,13 +116,7 @@ startBtn.addEventListener("click", () => {
 
                     <br>
 
-                    <div style="
-                        border:1px solid #333;
-                        padding:20px;
-                        max-width:600px;
-                        margin:auto;
-                        text-align:left;
-                    ">
+                    <div class="log-box">
 
                         <p>SYSTEM LOG</p>
 
@@ -78,11 +136,17 @@ startBtn.addEventListener("click", () => {
 
                         <br>
 
-                        <p style="color:#666;">
+                        <p class="warning-text">
                             Log verification failed.
                         </p>
 
                     </div>
+
+                    <br>
+
+                    <button onclick="location.reload()">
+                        RETURN TO TERMINAL
+                    </button>
 
                 </div>
             `;
@@ -93,6 +157,7 @@ startBtn.addEventListener("click", () => {
         .addEventListener("click", () => {
 
             alert("INCORRECT ACTION");
+
         });
 
     document
@@ -100,6 +165,7 @@ startBtn.addEventListener("click", () => {
         .addEventListener("click", () => {
 
             alert("INCORRECT ACTION");
+
         });
 
-});
+}
