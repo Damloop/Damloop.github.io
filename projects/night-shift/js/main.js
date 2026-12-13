@@ -7,13 +7,13 @@ startBtn.addEventListener("click", () => {
 
             <h1>TICKET #001</h1>
 
-            <p><strong>USER:</strong></p>
+            <p><strong>USER</strong></p>
             <p>Carlos Mendez</p>
 
-            <p><strong>ISSUE:</strong></p>
+            <p><strong>ISSUE</strong></p>
             <p>Unable to access Outlook.</p>
 
-            <button id="credentialsBtn">
+            <button id="correctAnswer">
                 CHECK CREDENTIALS
             </button>
 
@@ -27,18 +27,15 @@ startBtn.addEventListener("click", () => {
 
             <br><br>
 
-            <p style="font-size:12px;color:#999;">
+            <small>
                 Last login: 03:13 AM
-            </p>
-
-            <p style="font-size:12px;color:#999;">
-                Employee ID: 8472
-            </p>
+            </small>
 
         </div>
     `;
 
-    document.getElementById("credentialsBtn")
+    document
+        .getElementById("correctAnswer")
         .addEventListener("click", () => {
 
             document.body.innerHTML = `
@@ -50,45 +47,32 @@ startBtn.addEventListener("click", () => {
 
                     <br>
 
-                    <p style="color:#999;">
-                        Outlook access restored.
-                    </p>
+                    <div style="
+                        border:1px solid #333;
+                        padding:20px;
+                        max-width:500px;
+                        margin:auto;
+                    ">
 
-                    <br><br>
+                        <p>SYSTEM LOG</p>
 
-                    <div style="border:1px solid #444;padding:15px;max-width:500px;margin:auto;">
+                        <p>USER: Carlos Mendez</p>
 
-                        <strong>SYSTEM LOG</strong>
+                        <p>STATUS: Active</p>
 
-                        <br><br>
+                        <p>Last login: 03:13 AM</p>
 
-                        USER:
-                        Carlos Mendez
+                        <p>Previous login: 03:13 AM</p>
 
-                        <br>
+                        <p>Previous login: 03:13 AM</p>
 
-                        STATUS:
-                        Active
-
-                        <br>
-
-                        Last login:
-                        03:13 AM
+                        <p>Previous login: 03:13 AM</p>
 
                         <br>
 
-                        Previous login:
-                        03:13 AM
-
-                        <br>
-
-                        Previous login:
-                        03:13 AM
-
-                        <br>
-
-                        Previous login:
-                        03:13 AM
+                        <p style="color:#666;">
+                            Log verification failed.
+                        </p>
 
                     </div>
 
