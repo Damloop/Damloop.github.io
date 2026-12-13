@@ -30,3 +30,8 @@ button{
     cursor:pointer;
     margin-top:20px;
 }
+
+.build{
+    color:#666;
+    font-size:12px;
+}
