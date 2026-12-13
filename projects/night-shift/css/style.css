@@ -67,3 +67,41 @@ button:hover{
     font-size:11px;
     margin-top:15px;
 }
+
+.topbar{
+    position:absolute;
+    top:20px;
+    left:20px;
+    right:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.topbar button{
+    padding:10px 15px;
+}
+
+.button-group{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.log-box{
+    border:1px solid #333;
+    padding:20px;
+    max-width:600px;
+    margin:auto;
+    text-align:left;
+}
+
+.warning-text{
+    color:#666;
+}
+
+.notice{
+    color:#666;
+}
