@@ -19,6 +19,12 @@ startBtn.addEventListener("click", () => {
 
             <button>RESET PASSWORD</button>
 
+            <br><br>
+
+            <small>
+                Last login: 03:13 AM
+            </small>
+
         </div>
     `;
 
